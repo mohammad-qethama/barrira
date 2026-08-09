@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+jspm_packages/
+web_modules/
+
+# Local Environment Secrets
+.env
+.env.local
+.env.*.local
+
+# Build Outputs and Production Artifacts
+dist/
+build/
+out/
+.cache/
+.parcel-cache/
+
+# CSS/JS Source Maps (Optional: remove if you want to track them)
+*.css.map
+*.js.map
+
+# IDEs and Code Editors
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# Operating System Files
+.DS_Store
+Thumbs.db

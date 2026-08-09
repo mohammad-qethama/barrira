@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Barrix Gate Systems</title>
+<meta name="description" content="Call Barrix Gate Systems to order or get a quote. No online checkout.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main>
+  <section class="contact-hero">
+    <div class="wrap">
+      <p class="eyebrow">Get in touch</p>
+      <h1>Call us. That's the fastest way.</h1>
+      <p>We don't sell online — every order starts with a phone call so we can confirm the right product for your entrance.</p>
+
+      <div class="phone-panel">
+        <p class="label">Call now</p>
+        <a class="phone-huge" href="tel:#" data-phone-tel data-phone-display>Loading…</a>
+        <p class="hours" id="hours-line">Loading hours…</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="stripe-rule"></div>
+
+  <section>
+    <div class="wrap contact-grid">
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <div class="info-card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Visit us</h3>
+          <p id="address-line">Loading…</p>
+        </div>
+        <div class="info-card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Hours</h3>
+          <p id="hours-card">Loading…</p>
+        </div>
+        <div class="info-card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg>Other ways to reach us</h3>
+          <p>
+            Email: <a id="email-link" href="#">loading…</a><br>
+            WhatsApp: <a id="whatsapp-link" href="#" target="_blank" rel="noopener">Message us</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>Send a message</h3>
+        <p style="margin-bottom:16px; color:var(--ink-45); font-size:13px;">
+          For non-urgent questions. This opens your email app — for anything time-sensitive, please call.
+        </p>
+        <form class="contact-form" id="contact-form">
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required>
+          </div>
+          <div class="field">
+            <label for="reply-phone">Phone number</label>
+            <input type="tel" id="reply-phone" name="reply-phone" required>
+          </div>
+          <div class="field">
+            <label for="product">Product (optional)</label>
+            <select id="product" name="product">
+              <option value="">Not sure yet</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required placeholder="Tell us about your entrance — lane width, traffic, power access."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="justify-content:center;">Send Message</button>
+          <p class="form-note">Opens your email app with this message pre-filled.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="js/config.js"></script>
+<script src="js/products.js"></script>
+<script src="js/main.js"></script>
+<script>
+renderHeader("contact.html");
+renderFooter();
+bindPhones();
+
+document.getElementById("hours-line").textContent = SITE.hours + " — " + SITE.hoursNote;
+document.getElementById("hours-card").textContent = SITE.hours + ". " + SITE.hoursNote + ".";
+document.getElementById("address-line").textContent = SITE.address;
+
+const emailLink = document.getElementById("email-link");
+emailLink.textContent = SITE.email;
+emailLink.href = `mailto:${SITE.email}`;
+document.getElementById("whatsapp-link").href = SITE.whatsapp;
+
+const productSelect = document.getElementById("product");
+PRODUCTS.forEach(p => {
+  const opt = document.createElement("option");
+  opt.value = p.name;
+  opt.textContent = `${p.name} (${p.code})`;
+  productSelect.appendChild(opt);
+});
+
+document.getElementById("contact-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = document.getElementById("name").value;
+  const phone = document.getElementById("reply-phone").value;
+  const product = document.getElementById("product").value;
+  const message = document.getElementById("message").value;
+  const subject = encodeURIComponent(`Inquiry from ${name}${product ? " — " + product : ""}`);
+  const body = encodeURIComponent(`Name: ${name}\nPhone: ${phone}\nProduct: ${product || "Not specified"}\n\nMessage:\n${message}`);
+  window.location.href = `mailto:${SITE.email}?subject=${subject}&body=${body}`;
+});
+</script>
+</body>
+</html>

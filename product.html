@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title id="page-title">Product — Barrix Gate Systems</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@500;700&family=Inter:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="css/style.css" />
+    </head>
+    <body>
+        <div id="site-header"></div>
+
+        <main id="product-main">
+            <!-- filled by JS -->
+        </main>
+
+        <div id="site-footer"></div>
+
+        <script src="js/config.js"></script>
+        <script src="js/products.js"></script>
+        <script src="js/main.js"></script>
+        <script>
+            renderHeader("index.html#products");
+            renderFooter();
+
+            const params = new URLSearchParams(location.search);
+            const product =
+                PRODUCTS.find((p) => p.id === params.get("id")) || PRODUCTS[0];
+            document.getElementById("page-title").textContent =
+                `${product.name} — Barrix Gate Systems`;
+
+            const specRows = product.specs
+                .map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`)
+                .join("");
+            const featureItems = product.features
+                .map((f) => `<li>${ICON.check}<span>${f}</span></li>`)
+                .join("");
+            const others = PRODUCTS.filter((p) => p.id !== product.id)
+                .slice(0, 3)
+                .map(
+                    (p) => `
+  <a class="card" href="product.html?id=${p.id}">
+    <div class="thumb">${VISUAL[p.visual] || ""}</div>
+    <div class="body">
+      <span class="code">${p.code}</span>
+      <h3>${p.name}</h3>
+      <p>${p.tagline}</p>
+      <span class="row-link">View details ${ICON.arrow}</span>
+    </div>
+  </a>`,
+                )
+                .join("");
+
+            document.getElementById("product-main").innerHTML = `
+  <section class="product-hero">
+    <div class="wrap">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> <span aria-hidden="true">/</span>
+        <a href="index.html#products">Products</a> <span aria-hidden="true">/</span>
+        <span>${product.name}</span>
+      </div>
+      <div class="grid">
+        <div class="visual">${VISUAL[product.visual] || ""}</div>
+        <div>
+          <p class="code">${product.code}</p>
+          <h1>${product.name}</h1>
+          <p class="tagline">${product.tagline}</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="tel:${SITE.phoneTel}">${ICON.phone} Call About This Product</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stripe-rule"></div>
+
+  <section>
+    <div class="wrap two-col">
+      <div>
+        <h2 class="display" style="margin-bottom:16px;">Overview</h2>
+        <p style="color:var(--ink-70); font-size:15px; max-width:65ch; margin-bottom:32px;">${product.description}</p>
+
+        <h2 class="display" style="margin-bottom:16px; font-size:20px;">What's included</h2>
+        <ul class="feature-list" style="margin-bottom:36px;">${featureItems}</ul>
+
+        <h2 class="display" style="margin-bottom:16px; font-size:20px;">Specifications</h2>
+        <table class="spec-table">${specRows}</table>
+      </div>
+
+      <aside class="side-panel">
+        <h3>Order this product</h3>
+        <p style="font-size:13px;color:var(--ink-70);margin-bottom:16px;">Call and reference code <strong style="font-family:var(--mono)">${product.code}</strong>. We'll confirm fit and pricing for your site.</p>
+        <a class="btn btn-primary" href="tel:${SITE.phoneTel}">${ICON.phone} ${SITE.phoneDisplay}</a>
+        <a class="btn btn-ghost-dark" href="contact.html" style="width:100%; justify-content:center; margin-top:4px;">Contact Page →</a>
+        <p class="fine">No online payment — every order is confirmed by phone and a site visit before install.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="why-strip">
+    <div class="wrap other-products" style="display:block;">
+      <div class="section-head" style="margin-bottom:24px;">
+        <div>
+          <p class="kicker" style="color:var(--amber)">Also available</p>
+          <h2 class="display" style="color:var(--white); font-size:24px;">Other products</h2>
+        </div>
+      </div>
+      <div class="grid-products">${others}</div>
+    </div>
+  </section>
+`;
+        </script>
+    </body>
+</html>
