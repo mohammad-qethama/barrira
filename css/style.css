@@ -5,17 +5,17 @@
    ========================================================= */
 
 :root{
-  --ink:        #14171B;   /* near-black, dark section bg */
-  --steel:      #23272D;   /* secondary dark surface */
-  --steel-line: #3A3F46;   /* hairline on dark */
-  --concrete:   #EFECE5;   /* warm light bg */
-  --paper:      #FAF9F6;   /* card surface */
-  --amber:      #FFB627;   /* primary accent — barrier-arm color */
-  --amber-ink:  #7A5400;   /* text-safe darker amber */
+  --ink:        #0E1620;   /* cool near-black, dark section bg */
+  --steel:      #1A2430;   /* secondary dark surface */
+  --steel-line: #2C3A48;   /* hairline on dark */
+  --concrete:   #F4F8FF;   /* bright cool-white bg */
+  --paper:      #FFFFFF;   /* card surface, pure white */
+  --amber:      #4DA6FF;   /* electric-blue accent — bright enough for dark backgrounds */
+  --amber-ink:  #0052D4;   /* deep blue — text-safe on light backgrounds */
   --signal:     #E4432C;   /* urgent / call-to-action red */
   --white:      #FFFFFF;
-  --ink-70:     rgba(20,23,27,0.7);
-  --ink-45:     rgba(20,23,27,0.45);
+  --ink-70:     rgba(14,22,32,0.7);
+  --ink-45:     rgba(14,22,32,0.45);
   --white-70:   rgba(255,255,255,0.7);
   --white-45:   rgba(255,255,255,0.45);
 
@@ -154,8 +154,8 @@ h1.display .accent{color:var(--amber);}
 .btn-primary:hover{background:#c8371f;}
 .btn-ghost{border-color:var(--white-45); color:var(--white);}
 .btn-ghost:hover{border-color:var(--white);}
-.btn-ghost-dark{border-color:rgba(20,23,27,.3); color:var(--ink);}
-.btn-ghost-dark:hover{border-color:var(--ink); background:rgba(20,23,27,.04);}
+.btn-ghost-dark{border-color:rgba(14,22,32,.3); color:var(--ink);}
+.btn-ghost-dark:hover{border-color:var(--ink); background:rgba(14,22,32,.04);}
 .btn svg{width:18px; height:18px;}
 
 /* ---------- barrier arm signature graphic ---------- */
@@ -202,13 +202,13 @@ h2.display{
 }
 .card{
   background:var(--paper);
-  border:1px solid rgba(20,23,27,.1);
+  border:1px solid rgba(14,22,32,.1);
   border-radius:var(--radius);
   overflow:hidden;
   display:flex; flex-direction:column;
   transition:transform .18s ease, box-shadow .18s ease;
 }
-.card:hover{transform:translateY(-4px); box-shadow:0 12px 24px rgba(20,23,27,.12);}
+.card:hover{transform:translateY(-4px); box-shadow:0 12px 24px rgba(14,22,32,.12);}
 .card .thumb{
   background:var(--ink); aspect-ratio:4/3;
   display:flex; align-items:center; justify-content:center; padding:24px;
@@ -220,7 +220,7 @@ h2.display{
 .card p{font-size:14px; color:var(--ink-70); flex:1;}
 .card .row-link{
   display:flex; align-items:center; justify-content:space-between;
-  padding-top:8px; border-top:1px solid rgba(20,23,27,.08);
+  padding-top:8px; border-top:1px solid rgba(14,22,32,.08);
   font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:.04em;
   color:var(--ink);
 }
@@ -246,9 +246,9 @@ h2.display{
 .process-list{display:flex; flex-direction:column;}
 .process-item{
   display:grid; grid-template-columns:90px 1fr;
-  gap:20px; padding:22px 0; border-top:1px solid rgba(20,23,27,.12);
+  gap:20px; padding:22px 0; border-top:1px solid rgba(14,22,32,.12);
 }
-.process-item:last-child{border-bottom:1px solid rgba(20,23,27,.12);}
+.process-item:last-child{border-bottom:1px solid rgba(14,22,32,.12);}
 .process-item .step{font-family:var(--mono); color:var(--amber-ink); font-size:14px; padding-top:2px;}
 .process-item h4{font-family:var(--display); font-size:17px; margin-bottom:6px;}
 .process-item p{font-size:14px; color:var(--ink-70); max-width:60ch;}
@@ -312,7 +312,7 @@ footer.site .foot-links a:hover{color:var(--white);}
 .product-hero .tagline{color:var(--white-70); font-size:17px; max-width:48ch; margin-bottom:28px;}
 
 .spec-table{width:100%; border-collapse:collapse; font-size:14px;}
-.spec-table tr{border-bottom:1px solid rgba(20,23,27,.1);}
+.spec-table tr{border-bottom:1px solid rgba(14,22,32,.1);}
 .spec-table td{padding:14px 0;}
 .spec-table td:first-child{
   font-family:var(--mono); color:var(--ink-45); text-transform:uppercase; font-size:11px; letter-spacing:.06em;
@@ -322,13 +322,13 @@ footer.site .foot-links a:hover{color:var(--white);}
 
 .two-col{display:grid; grid-template-columns:1.3fr 0.7fr; gap:48px;}
 .feature-list li{
-  display:flex; gap:12px; padding:12px 0; border-top:1px solid rgba(20,23,27,.1); font-size:15px;
+  display:flex; gap:12px; padding:12px 0; border-top:1px solid rgba(14,22,32,.1); font-size:15px;
 }
-.feature-list li:last-child{border-bottom:1px solid rgba(20,23,27,.1);}
+.feature-list li:last-child{border-bottom:1px solid rgba(14,22,32,.1);}
 .feature-list svg{width:18px; height:18px; flex-shrink:0; margin-top:2px; color:var(--signal);}
 
 .side-panel{
-  background:var(--paper); border:1px solid rgba(20,23,27,.1); border-radius:var(--radius);
+  background:var(--paper); border:1px solid rgba(14,22,32,.1); border-radius:var(--radius);
   padding:24px; align-self:start; position:sticky; top:20px;
 }
 .side-panel h3{font-family:var(--display); font-size:16px; margin-bottom:12px;}
@@ -358,7 +358,7 @@ footer.site .foot-links a:hover{color:var(--white);}
 
 .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:40px;}
 .info-card{
-  background:var(--paper); border:1px solid rgba(20,23,27,.1); border-radius:var(--radius); padding:24px;
+  background:var(--paper); border:1px solid rgba(14,22,32,.1); border-radius:var(--radius); padding:24px;
 }
 .info-card h3{font-family:var(--display); font-size:16px; margin-bottom:14px; display:flex; align-items:center; gap:10px;}
 .info-card h3 svg{width:20px; height:20px; color:var(--signal);}
@@ -371,7 +371,7 @@ form.contact-form{display:flex; flex-direction:column; gap:16px;}
   letter-spacing:.06em; color:var(--ink-45); margin-bottom:6px;
 }
 .field input, .field select, .field textarea{
-  width:100%; border:1px solid rgba(20,23,27,.2); border-radius:var(--radius);
+  width:100%; border:1px solid rgba(14,22,32,.2); border-radius:var(--radius);
   padding:12px 14px; font-family:var(--body); font-size:14px; background:var(--white);
 }
 .field input:focus, .field select:focus, .field textarea:focus{

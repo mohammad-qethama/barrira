@@ -1,49 +1,38 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title id="page-title">Product — Barrix Gate Systems</title>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@500;700&family=Inter:wght@400;500;600;700&display=swap"
-            rel="stylesheet"
-        />
-        <link rel="stylesheet" href="css/style.css" />
-    </head>
-    <body>
-        <div id="site-header"></div>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="page-title">Product — Barrix Gate Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
 
-        <main id="product-main">
-            <!-- filled by JS -->
-        </main>
+<div id="site-header"></div>
 
-        <div id="site-footer"></div>
+<main id="product-main">
+  <!-- filled by JS -->
+</main>
 
-        <script src="js/config.js"></script>
-        <script src="js/products.js"></script>
-        <script src="js/main.js"></script>
-        <script>
-            renderHeader("index.html#products");
-            renderFooter();
+<div id="site-footer"></div>
 
-            const params = new URLSearchParams(location.search);
-            const product =
-                PRODUCTS.find((p) => p.id === params.get("id")) || PRODUCTS[0];
-            document.getElementById("page-title").textContent =
-                `${product.name} — Barrix Gate Systems`;
+<script src="js/config.js"></script>
+<script src="js/products.js"></script>
+<script src="js/main.js"></script>
+<script>
+renderHeader("index.html#products");
+renderFooter();
 
-            const specRows = product.specs
-                .map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`)
-                .join("");
-            const featureItems = product.features
-                .map((f) => `<li>${ICON.check}<span>${f}</span></li>`)
-                .join("");
-            const others = PRODUCTS.filter((p) => p.id !== product.id)
-                .slice(0, 3)
-                .map(
-                    (p) => `
+const params = new URLSearchParams(location.search);
+const product = PRODUCTS.find(p => p.id === params.get("id")) || PRODUCTS[0];
+document.getElementById("page-title").textContent = `${product.name} — Barrix Gate Systems`;
+
+const specRows = product.specs.map(([k,v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("");
+const featureItems = product.features.map(f => `<li>${ICON.check}<span>${f}</span></li>`).join("");
+const others = PRODUCTS.filter(p => p.id !== product.id).slice(0,3).map(p => `
   <a class="card" href="product.html?id=${p.id}">
     <div class="thumb">${VISUAL[p.visual] || ""}</div>
     <div class="body">
@@ -52,11 +41,9 @@
       <p>${p.tagline}</p>
       <span class="row-link">View details ${ICON.arrow}</span>
     </div>
-  </a>`,
-                )
-                .join("");
+  </a>`).join("");
 
-            document.getElementById("product-main").innerHTML = `
+document.getElementById("product-main").innerHTML = `
   <section class="product-hero">
     <div class="wrap">
       <div class="breadcrumb">
@@ -115,6 +102,6 @@
     </div>
   </section>
 `;
-        </script>
-    </body>
+</script>
+</body>
 </html>

@@ -4,15 +4,15 @@
    (header bar, hero, call band, contact page, footer).
    ============================================================ */
 const SITE = {
-  companyName: "Barriera Gates",
-  companyFull: "Barriera Gates",
+  companyName: "Barrix",
+  companyFull: "Barrix Gate Systems",
   // Phone: displayed text AND the tel: link both come from here.
   // tel value must be digits only (with leading +), no spaces.
-  phoneDisplay: "+1 929 560 3096",
-  phoneTel: "+1 929 560 3096",
+  phoneDisplay: "+962 6 000 0000",
+  phoneTel: "+96260000000",
   whatsapp: "https://wa.me/96260000000",
   email: "sales@barrix-example.com",
-  address: " USA based Automatic Gate Solutions",
+  address: "Industrial Zone, Amman, Jordan",
   hours: "Sunday–Thursday, 8:00 AM – 5:00 PM",
-  hoursNote: "Closed Fridays & Saturdays",
+  hoursNote: "Closed Fridays & Saturdays"
 };
